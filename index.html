@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Mobile-first responsive design */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+            touch-action: manipulation;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            padding: 25px 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            z-index: 10;
+            position: relative;
+            border: 4px solid #ff6b8b;
+            margin: 10px 0;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin-bottom: 15px;
+            line-height: 1.3;
+            padding: 0 10px;
+            word-wrap: break-word;
+        }
+        
+        .message {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            padding: 0 5px;
+        }
+        
+        .anniversary-note {
+            background: linear-gradient(135deg, #ff6b8b, #ff8fa3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border: 2px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .anniversary-note:before {
+            content: "4";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+            transform: rotate(15deg);
+        }
+        
+        .anniversary-note i {
+            margin: 0 8px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+            width: 100%;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 18px 30px;
+            font-size: clamp(1.2rem, 4.5vw, 1.4rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 280px;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .yes-btn {
+            background-color: #ff6b8b;
+            color: white;
+        }
+        
+        .yes-btn:active {
+            background-color: #ff4d73;
+            transform: scale(0.98);
+        }
+        
+        .no-btn {
+            background-color: #4a4a4a;
+            color: white;
+            position: relative;
+        }
+        
+        .no-btn:active {
+            background-color: #333;
+            transform: scale(0.98);
+        }
+        
+        @media (hover: hover) and (pointer: fine) {
+            .yes-btn:hover {
+                background-color: #ff4d73;
+                transform: translateY(-3px);
+            }
+            
+            .no-btn:hover {
+                background-color: #333;
+                transform: translateY(-3px);
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .result-message {
+            background-color: #fff5f7;
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin-top: 25px;
+            border: 3px dashed #ff6b8b;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .result-message h2 {
+            color: #ff6b8b;
+            margin-bottom: 15px;
+            font-size: clamp(1.6rem, 5vw, 2rem);
+            line-height: 1.3;
+        }
+        
+        .result-message p {
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .heart-icon {
+            color: #ff6b8b;
+            margin: 0 5px;
+        }
+        
+        .details {
+            background-color: #ffeff2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: left;
+        }
+        
+        .details p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(1rem, 3.8vw, 1.1rem);
+        }
+        
+        .moa-highlight {
+            color: #ff3366;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            animation: glow 2s infinite alternate;
+        }
+        
+        .time-highlight {
+            color: #ff3366;
+            font-weight: bold;
+            background: #fff0f3;
+            padding: 2px 8px;
+            border-radius: 5px;
+            display: inline-block;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .anniversary-number {
+            font-size: 1.5em;
+            color: #ff3366;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b8b, #ff3366, #ff8fa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            margin: 0 5px;
+            animation: rainbow 3s infinite linear;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 5px rgba(255, 51, 102, 0.5); }
+            to { text-shadow: 0 0 10px rgba(255, 51, 102, 0.8); }
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Heart Balloons */
+        .heart-balloon {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background-color: #ff6b8b;
+            transform: rotate(45deg);
+            z-index: 1;
+            pointer-events: auto;
+            will-change: transform;
+            touch-action: none;
+        }
+        
+        .heart-balloon:before,
+        .heart-balloon:after {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background-color: #ff6b8b;
+            border-radius: 50%;
+        }
+        
+        .heart-balloon:before {
+            top: -17.5px;
+            left: 0;
+        }
+        
+        .heart-balloon:after {
+            top: 0;
+            left: -17.5px;
+        }
+        
+        .heart-string {
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background-color: #aaa;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: rotate(45deg) translateY(0);
+            }
+            50% {
+                transform: rotate(45deg) translateY(-15px);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Mobile-specific optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+                border-width: 3px;
+            }
+            
+            .btn {
+                padding: 16px 25px;
+                min-height: 55px;
+            }
+            
+            .heart-balloon {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .heart-balloon:before,
+            .heart-balloon:after {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .heart-balloon:before {
+                top: -15px;
+            }
+            
+            .heart-balloon:after {
+                left: -15px;
+            }
+            
+            .heart-string {
+                height: 40px;
+                top: 30px;
+            }
+            
+            .anniversary-note {
+                padding: 10px 15px;
+                font-size: 1.1rem;
+            }
+            
+            .anniversary-note:before {
+                font-size: 60px;
+                top: -15px;
+                right: -15px;
+            }
+        }
+        
+        .btn, .heart-balloon {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        /* Landscape mode adjustments */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .container {
+                max-height: 90vh;
+                overflow-y: auto;
+                margin: 5px 0;
+            }
+            
+            .buttons-container {
+                flex-direction: row;
+                justify-content: center;
+                margin-top: 20px;
+            }
+            
+            .btn {
+                max-width: 200px;
+                min-height: 50px;
+                padding: 12px 20px;
+            }
+            
+            h1 {
+                margin-bottom: 10px;
+            }
+            
+            .message {
+                margin-bottom: 15px;
+            }
+            
+            .anniversary-note {
+                margin: 10px 0;
+                padding: 8px 15px;
+            }
+        }
+        
+        /* Extra small devices */
+        @media (max-width: 350px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .message {
+                font-size: 0.95rem;
+            }
+            
+            .btn {
+                min-height: 50px;
+                padding: 14px 20px;
+            }
+            
+            .anniversary-note:before {
+                font-size: 50px;
+                top: -10px;
+                right: -10px;
+            }
+        }
+        
+        @media screen and (max-width: 767px) {
+            input, select, textarea {
+                font-size: 16px;
+            }
+        }
+        
+        @supports(padding: max(0px)) {
+            body {
+                padding-left: max(15px, env(safe-area-inset-left));
+                padding-right: max(15px, env(safe-area-inset-right));
+                padding-top: max(15px, env(safe-area-inset-top));
+                padding-bottom: max(15px, env(safe-area-inset-bottom));
+            }
+        }
+        
+        /* Four years celebration style */
+        .four-years-celebration {
+            display: inline-block;
+            animation: celebrate 2s ease-in-out infinite;
+        }
+        
+        @keyframes celebrate {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will You Be My Valentine? <i class="fas fa-heart heart-icon"></i></h1>
+        
+        <p class="message">
+            My dearest, these past four amazing years with you have been the best of my life. 
+            Every moment with you feels like a beautiful dream come true.
+        </p>
+        
+        <div class="anniversary-note">
+            <i class="fas fa-heart"></i>
+            Celebrating our <span class="anniversary-number">4th</span> Valentine's Day together!
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <p class="message">
+            Four years of love, laughter, and beautiful memories. 
+            And now, I have one very important question for you...
+        </p>
+        
+        <div class="buttons-container">
+            <button class="btn yes-btn" id="yesBtn">
+                <span>YES!</span> <i class="fas fa-heart"></i>
+            </button>
+            <button class="btn no-btn" id="noBtn">
+                <span>No</span>
+            </button>
+        </div>
+        
+        <div id="result" class="hidden">
+            <div class="result-message">
+                <h2><i class="fas fa-heart heart-icon"></i> I knew you'd say YES! <i class="fas fa-heart heart-icon"></i></h2>
+                <p>You've made me the happiest person in the world! 💖</p>
+                <p class="four-years-celebration">
+                    I can't wait to celebrate our <span class="anniversary-number">4th</span> Valentine's Day together!
+                </p>
+                
+                <div class="details">
+                    <p><i class="fas fa-map-marker-alt heart-icon"></i> 
+                        <strong>Let's meet at:</strong> 
+                        <span class="moa-highlight">Mall of Asia (MOA)</span>
+                    </p>
+                    <p><i class="far fa-clock heart-icon"></i> 
+                        <strong>Time:</strong> 
+                        <span class="time-highlight">4:30 PM</span>
+                    </p>
+                    <p><i class="fas fa-calendar heart-icon"></i> 
+                        <strong>Date:</strong> 
+                        <span>February 14th</span>
+                    </p>
+                    <p><i class="fas fa-utensils heart-icon"></i> 
+                        <strong>We'll have dinner at:</strong> 
+                        <span>Your favorite restaurant</span>
+                    </p>
+                    <p><i class="fas fa-champagne-glasses heart-icon"></i> 
+                        <strong>Special celebration:</strong> 
+                        <span>4 years of us! 🥂</span>
+                    </p>
+                </div>
+                
+                <p style="margin-top: 20px; font-style: italic;">
+                    Dress up extra special tonight! I have an amazing surprise planned for our 4th Valentine's! 
+                    <i class="fas fa-gift heart-icon"></i>
+                </p>
+                
+                <p style="margin-top: 15px; font-size: 1rem; font-weight: bold;">
+                    Four incredible years and a lifetime more to go... ❤️
+                </p>
+                
+                <div style="margin-top: 15px; font-size: 0.9rem; color: #666; font-style: italic;">
+                    P.S. Can you believe it's already been 4 Valentine's Days together? Time flies when I'm with you!
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mobile-optimized JavaScript with touch events
+        
+        // Create floating heart balloons optimized for mobile
+        function createHeartBalloons(count) {
+            const colors = ['#ff6b8b', '#ff8fa3', '#ffb3c1', '#ff758f', '#ff4d6d'];
+            const isMobile = window.innerWidth <= 768;
+            
+            const heartCount = isMobile ? Math.min(count, 8) : count;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-balloon');
+                
+                const left = 5 + Math.random() * 90;
+                const top = 10 + Math.random() * 80;
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                const size = isMobile ? 25 + Math.random() * 20 : 30 + Math.random() * 30;
+                
+                const duration = 3 + Math.random() * 4;
+                
+                heart.style.left = `${left}vw`;
+                heart.style.top = `${top}vh`;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.backgroundColor = color;
+                heart.style.animation = `float ${duration}s infinite ease-in-out`;
+                
+                const string = document.createElement('div');
+                string.classList.add('heart-string');
+                string.style.height = `${size + 15}px`;
+                string.style.backgroundColor = i % 2 === 0 ? '#888' : '#aaa';
+                heart.appendChild(string);
+                
+                heart.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    moveAway(heart);
+                });
+                
+                heart.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    moveAway(heart);
+                }, { passive: false });
+                
+                document.body.appendChild(heart);
+            }
+        }
+        
+        // Function to move heart away when touched/clicked
+        function moveAway(heart) {
+            if (navigator.vibrate) {
+                navigator.vibrate(10);
+            }
+            
+            const directionX = Math.random() > 0.5 ? 1 : -1;
+            const directionY = Math.random() > 0.5 ? 1 : -1;
+            
+            const isMobile = window.innerWidth <= 768;
+            const moveX = isMobile ? 50 + Math.random() * 50 : 100 + Math.random() * 100;
+            const moveY = isMobile ? 50 + Math.random() * 50 : 100 + Math.random() * 100;
+            
+            heart.style.transition = 'all 0.4s ease';
+            heart.style.transform = `rotate(45deg) translate(${directionX * moveX}px, ${directionY * moveY}px)`;
+            heart.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                    setTimeout(() => {
+                        createHeartBalloons(1);
+                    }, 300);
+                }
+            }, 400);
+        }
+        
+        // Button functionality with touch support
+        document.getElementById('yesBtn').addEventListener('click', handleYesClick);
+        document.getElementById('yesBtn').addEventListener('touchend', handleYesClick);
+        
+        function handleYesClick(e) {
+            e.preventDefault();
+            
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 30, 50, 30, 50]); // Special 4th anniversary vibration pattern
+            }
+            
+            document.getElementById('result').classList.remove('hidden');
+            document.querySelector('.buttons-container').style.display = 'none';
+            
+            // Create celebratory MOA-themed hearts with 4th anniversary theme
+            for (let i = 0; i < 24; i++) { // 24 hearts for 4x6
+                setTimeout(() => {
+                    createCelebratoryHeart(i);
+                }, i * 50);
+            }
+            
+            // Add special 4th anniversary animations
+            setTimeout(() => {
+                const anniversaryNumbers = document.querySelectorAll('.anniversary-number');
+                anniversaryNumbers.forEach(el => {
+                    el.style.animation = 'pulse 1.5s infinite alternate, rainbow 3s infinite linear';
+                });
+                
+                const moaElements = document.querySelectorAll('.moa-highlight');
+                moaElements.forEach(el => {
+                    el.style.animation = 'pulse 1.5s infinite alternate';
+                });
+                
+                const timeElements = document.querySelectorAll('.time-highlight');
+                timeElements.forEach(el => {
+                    el.style.animation = 'pulse 1.5s infinite alternate';
+                });
+                
+                // Special celebration animation
+                const celebrationText = document.querySelector('.four-years-celebration');
+                if (celebrationText) {
+                    celebrationText.style.animation = 'celebrate 2s ease-in-out infinite';
+                }
+            }, 500);
+            
+            return false;
+        }
+        
+        // Add pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                100% { transform: scale(1.1); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Make "No" button move away when trying to click/touch
+        const noBtn = document.getElementById('noBtn');
+        
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButtonOnTouch);
+        
+        function moveNoButton() {
+            if (!('ontouchstart' in window)) {
+                moveButtonRandomly(noBtn);
+            }
+        }
+        
+        function moveNoButtonOnTouch(e) {
+            e.preventDefault();
+            moveButtonRandomly(noBtn);
+            
+            if (navigator.vibrate) {
+                navigator.vibrate(20);
+            }
+            
+            return false;
+        }
+        
+        // Function to move button to random position
+        function moveButtonRandomly(btn) {
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            
+            let newX = Math.random() * (containerRect.width - btnRect.width);
+            let newY = Math.random() * (containerRect.height - btnRect.height);
+            
+            newX = Math.max(10, Math.min(newX, containerRect.width - btnRect.width - 10));
+            newY = Math.max(10, Math.min(newY, containerRect.height - btnRect.height - 10));
+            
+            btn.style.transition = 'all 0.3s ease';
+            btn.style.position = 'absolute';
+            btn.style.left = `${newX}px`;
+            btn.style.top = `${newY}px`;
+        }
+        
+        // Function to create celebratory hearts for 4th anniversary
+        function createCelebratoryHeart(index) {
+            const heart = document.createElement('div');
+            // Add "4" inside every 4th heart for the 4th anniversary
+            const showNumber = index % 4 === 0;
+            heart.innerHTML = showNumber ? 
+                '<i class="fas fa-heart"></i><span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg); color: white; font-weight: bold; font-size: 0.8em;">4</span>' : 
+                '<i class="fas fa-heart"></i>';
+            
+            heart.style.position = 'absolute';
+            heart.style.color = '#ff6b8b';
+            heart.style.fontSize = `${20 + Math.random() * 25}px`;
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.top = `${Math.random() * 100}vh`;
+            heart.style.opacity = '0.9';
+            heart.style.zIndex = '5';
+            heart.style.pointerEvents = 'none';
+            heart.style.willChange = 'transform, opacity';
+            
+            if (showNumber) {
+                heart.style.backgroundColor = '#ff3366';
+                heart.style.borderRadius = '50%';
+                heart.style.width = '45px';
+                heart.style.height = '45px';
+                heart.style.display = 'flex';
+                heart.style.alignItems = 'center';
+                heart.style.justifyContent = 'center';
+                heart.style.boxShadow = '0 0 15px rgba(255, 51, 102, 0.7)';
+            }
+            
+            document.body.appendChild(heart);
+            
+            const duration = 1 + Math.random() * 1.5;
+            const moveY = -80 - Math.random() * 80;
+            
+            heart.style.transition = `all ${duration}s ease-in`;
+            setTimeout(() => {
+                heart.style.transform = `translateY(${moveY}px) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                }
+            }, duration * 1000);
+        }
+        
+        // Initialize heart balloons based on screen size
+        function initializeHearts() {
+            const isMobile = window.innerWidth <= 768;
+            const heartCount = isMobile ? 8 : 16; // Increased for 4th anniversary
+            createHeartBalloons(heartCount);
+        }
+        
+        // Handle orientation change
+        let orientationTimeout;
+        window.addEventListener('orientationchange', function() {
+            if (orientationTimeout) clearTimeout(orientationTimeout);
+            
+            orientationTimeout = setTimeout(function() {
+                document.querySelectorAll('.heart-balloon').forEach(heart => {
+                    heart.remove();
+                });
+                
+                initializeHearts();
+            }, 300);
+        });
+        
+        // Handle resize for responsive adjustments
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            if (resizeTimeout) clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(function() {
+                const hearts = document.querySelectorAll('.heart-balloon');
+                const isMobile = window.innerWidth <= 768;
+                const targetCount = isMobile ? 8 : 16;
+                
+                if (hearts.length > targetCount + 2) {
+                    for (let i = targetCount; i < hearts.length; i++) {
+                        hearts[i].remove();
+                    }
+                } else if (hearts.length < targetCount - 2) {
+                    createHeartBalloons(targetCount - hearts.length);
+                }
+            }, 250);
+        });
+        
+        // Initialize on load
+        window.addEventListener('load', function() {
+            function setVH() {
+                let vh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            }
+            
+            setVH();
+            window.addEventListener('resize', setVH);
+            
+            initializeHearts();
+        });
+        
+        // Make some hearts move occasionally
+        setInterval(() => {
+            const hearts = document.querySelectorAll('.heart-balloon');
+            if (hearts.length > 0) {
+                const randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+                moveAway(randomHeart);
+            }
+        }, 7000);
+        
+        // Add a special 4th anniversary animation to the anniversary note
+        setTimeout(() => {
+            const anniversaryNote = document.querySelector('.anniversary-note');
+            anniversaryNote.style.transition = 'all 0.5s ease';
+            anniversaryNote.style.transform = 'scale(1.05)';
+            
+            setTimeout(() => {
+                anniversaryNote.style.transform = 'scale(1)';
+            }, 500);
+        }, 1000);
+        
+        // Special 4th anniversary effect - flash the number 4 occasionally
+        setInterval(() => {
+            const anniversaryNumber = document.querySelector('.anniversary-number');
+            if (anniversaryNumber) {
+                anniversaryNumber.style.transition = 'all 0.3s ease';
+                anniversaryNumber.style.transform = 'scale(1.3)';
+                
+                setTimeout(() => {
+                    anniversaryNumber.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
